@@ -1,0 +1,10 @@
+body { background: #f7f8fb; }
+.sidebar {
+  min-width: 220px;
+  min-height: 100vh;
+  background: #111827;
+}
+.sidebar .nav-link, .sidebar h5 { color: #e5e7eb; }
+.sidebar .nav-link:hover { background: #1f2937; border-radius: 6px; }
+.stat-card { border: none; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.card { border: none; box-shadow: 0 2px 12px rgba(0,0,0,.06); }

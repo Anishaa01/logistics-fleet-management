@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body"><h5>Add Delivery</h5>
+      <form method="post">
+        <select class="form-select mb-2" name="vehicle_id" required>
+          <option value="">Select Vehicle</option>
+          {% for v in vehicles %}<option value="{{ v.vehicle_id }}">{{ v.vehicle_number }}</option>{% endfor %}
+        </select>
+        <select class="form-select mb-2" name="driver_id" required>
+          <option value="">Select Driver</option>
+          {% for d in drivers %}<option value="{{ d.driver_id }}">{{ d.name }}</option>{% endfor %}
+        </select>
+        <input class="form-control mb-2" type="number" step="0.01" name="route_distance" placeholder="Route Distance (km)" required>
+        <input class="form-control mb-2" type="number" step="0.01" name="fuel_used" placeholder="Fuel Used (liters)" required>
+        <input class="form-control mb-2" type="number" step="0.01" name="delivery_time" placeholder="Delivery Time (minutes)" required>
+        <input class="form-control mb-2" type="date" name="delivery_date" required>
+        <button class="btn btn-primary">Save</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card"><div class="card-body"><h5>Deliveries</h5>
+      <table class="table table-sm"><thead><tr><th>ID</th><th>Vehicle</th><th>Driver</th><th>Distance</th><th>Fuel</th><th>Time</th><th>Date</th><th>Cluster</th></tr></thead><tbody>
+      {% for d in deliveries %}
+      <tr><td>{{ d.delivery_id }}</td><td>{{ d.vehicle.vehicle_number }}</td><td>{{ d.driver.name }}</td><td>{{ d.route_distance }}</td><td>{{ d.fuel_used }}</td><td>{{ d.delivery_time }}</td><td>{{ d.delivery_date }}</td><td>{{ d.cluster_label if d.cluster_label is not none else '-' }}</td></tr>
+      {% endfor %}
+      </tbody></table>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

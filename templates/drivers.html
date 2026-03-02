@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body"><h5>Add Driver</h5>
+      <form method="post">
+        <input class="form-control mb-2" name="name" placeholder="Name" required>
+        <input class="form-control mb-2" name="phone_number" placeholder="Phone Number" required>
+        <input class="form-control mb-2" name="license_number" placeholder="License Number" required>
+        <input class="form-control mb-2" name="experience_years" type="number" min="0" placeholder="Experience Years" required>
+        <button class="btn btn-primary">Save</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card"><div class="card-body"><h5>Driver List</h5>
+      <table class="table"><thead><tr><th>#</th><th>Name</th><th>Phone</th><th>License</th><th>Experience</th></tr></thead><tbody>
+      {% for d in drivers %}
+      <tr><td>{{ d.driver_id }}</td><td>{{ d.name }}</td><td>{{ d.phone_number }}</td><td>{{ d.license_number }}</td><td>{{ d.experience_years }} years</td></tr>
+      {% endfor %}
+      </tbody></table>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

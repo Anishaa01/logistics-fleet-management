@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><small>Total Vehicles</small><h2>{{ total_vehicles }}</h2></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><small>Total Drivers</small><h2>{{ total_drivers }}</h2></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><small>Total Deliveries</small><h2>{{ total_deliveries }}</h2></div></div></div>
+  <div class="col-md-3"><div class="card stat-card"><div class="card-body"><small>Avg Fuel Consumption</small><h2>{{ avg_fuel }}L</h2></div></div></div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5>Performance Analytics</h5>
+  <form method="post" action="{{ url_for('run_analysis') }}">
+    <button class="btn btn-success">Run Analysis</button>
+  </form>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card"><div class="card-body"><h6>Cluster Distribution</h6><canvas id="clusterChart"></canvas></div></div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card"><div class="card-body"><h6>Abnormal Deliveries (label -1)</h6>
+      <div class="table-responsive"><table class="table table-sm"><thead><tr><th>ID</th><th>Vehicle</th><th>Driver</th><th>Fuel</th><th>Time</th></tr></thead>
+      <tbody>
+      {% for d in abnormal_deliveries %}
+      <tr><td>{{ d.delivery_id }}</td><td>{{ d.vehicle.vehicle_number }}</td><td>{{ d.driver.name }}</td><td>{{ d.fuel_used }}</td><td>{{ d.delivery_time }}</td></tr>
+      {% else %}
+      <tr><td colspan="5" class="text-muted">No abnormal deliveries yet.</td></tr>
+      {% endfor %}
+      </tbody></table></div>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const clusterData = {{ cluster_counts | tojson }};
+const labels = clusterData.map(item => `Cluster ${item[0]}`);
+const values = clusterData.map(item => item[1]);
+new Chart(document.getElementById('clusterChart'), {
+  type: 'pie',
+  data: { labels, datasets: [{ data: values, backgroundColor:['#4f46e5','#14b8a6','#f59e0b','#ef4444'] }] }
+});
+</script>
+{% endblock %}
